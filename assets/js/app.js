@@ -277,13 +277,17 @@ function initHomeTypewriter() {
   const wordEl = root.querySelector('.typewriter-word');
   if (!wordEl) return;
 
-  const phrases = ['IT Support', 'Cybersecurity', 'Software Engineering', 'Networking'];
+  const phrases = ['IT Support', 'Cybersecurity', 'Software Engineering', 'Networking', 'IT Consultancy'];
+  const phraseColors = ['blue', 'pink', 'green', 'amber', 'blue'];
 
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if (prefersReduced) {
     wordEl.textContent = phrases[0];
+    wordEl.dataset.color = phraseColors[0];
     return;
   }
+
 
   let phraseIndex = 0;
   let charIndex = 0;
@@ -297,10 +301,13 @@ function initHomeTypewriter() {
 
   const step = () => {
     const current = phrases[phraseIndex];
+    const color = phraseColors[phraseIndex];
 
     if (!isDeleting) {
       charIndex++;
       wordEl.textContent = current.slice(0, charIndex);
+      wordEl.dataset.color = color;
+
       if (charIndex >= current.length) {
         isDeleting = true;
         timer = setTimeout(step, holdMs);
@@ -324,10 +331,14 @@ function initHomeTypewriter() {
   };
 
   // Start with initial phrase already in markup.
+  // Set initial color (for the initial phrase already in markup)
+  wordEl.dataset.color = phraseColors[phraseIndex];
+
   timer = setTimeout(step, 250);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+
   initYear();
   initNav();
   initSlideshow();

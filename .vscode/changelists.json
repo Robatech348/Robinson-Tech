@@ -1,0 +1,23 @@
+{
+  "changelists": [
+    {
+      "name": "Default",
+      "files": [
+        "index.html",
+        ".history/index_20260602195031.html",
+        ".history/index_20260602195057.html",
+        ".vscode/changelists.json",
+        "assets/css/home.css",
+        ".history/assets/css/home_20260602195542.css",
+        "assets/js/app.js",
+        ".history/assets/js/app_20260602195609.js",
+        ".history/assets/js/app_20260602195642.js",
+        ".history/assets/js/app_20260602195706.js",
+        ".history/assets/js/app_20260602195727.js",
+        ".history/assets/js/app_20260602195851.js",
+        ".history/assets/js/app_20260602195902.js"
+      ]
+    }
+  ],
+  "active": "Default"
+}

@@ -134,9 +134,31 @@
 
 .typewriter-word{
   font-size: clamp(16px, 2.1vw, 22px);
+  /* color is handled by JS to rotate words in different colors */
   color: rgba(110,231,255,.98);
   text-shadow: 0 0 18px rgba(110,231,255,.18);
 }
+
+.typewriter-word[data-color="blue"]{
+  color: rgba(110,231,255,.98);
+  text-shadow: 0 0 18px rgba(110,231,255,.18);
+}
+
+.typewriter-word[data-color="pink"]{
+  color: rgba(244,114,182,.98);
+  text-shadow: 0 0 18px rgba(244,114,182,.18);
+}
+
+.typewriter-word[data-color="green"]{
+  color: rgba(74,222,128,.98);
+  text-shadow: 0 0 18px rgba(74,222,128,.18);
+}
+
+.typewriter-word[data-color="amber"]{
+  color: rgba(251,191,36,.98);
+  text-shadow: 0 0 18px rgba(251,191,36,.18);
+}
+
 
 .typewriter-cursor{
   display:inline-block;
