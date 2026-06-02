@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>AI Agent | Robinson Tech</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-elevate>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Robinson Tech">
+        <div class="brand-mark" aria-hidden="true">RT</div>
+        <div class="brand-text">
+          <div class="brand-name">Robinson Tech</div>
+          <div class="brand-tag">IT • Cybersecurity • Software Engineering</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" data-nav-toggle type="button">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="skills.html" class="nav-link">Skills</a></li>
+          <li><a href="experience.html" class="nav-link">Experience</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>AI Agent</h2>
+          <p>Ask questions about IT support, cybersecurity, networking, and software engineering.</p>
+        </div>
+
+        <div class="ai-wrap" style="display:grid;grid-template-columns:1fr;gap:14px;">
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="ai-top" style="padding:16px 16px 12px;border-bottom:1px solid rgba(231,238,252,.12);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-weight:900;letter-spacing:.2px;">Robinson Tech Assistant</div>
+                <div style="color:rgba(231,238,252,.72);font-weight:800;font-size:12.5px;">Gemini-powered • best-effort</div>
+              </div>
+              <button class="btn" type="button" id="aiClear" style="white-space:nowrap;">Clear</button>
+            </div>
+
+            <div class="ai-chat" id="aiChat" style="height:420px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;">
+              <div class="ai-msg ai-bot" style="align-self:flex-start;max-width:85%;border:1px solid rgba(110,231,255,.18);background:rgba(110,231,255,.08);border-radius:16px;padding:12px 14px;">
+                <div style="font-weight:900;margin-bottom:6px;">Assistant</div>
+                <div>Hi! Tell me what you need: security advice, network troubleshooting, or software guidance.</div>
+              </div>
+            </div>
+
+            <form class="ai-form" id="aiForm" style="padding:14px 16px;display:flex;gap:10px;align-items:flex-end;">
+              <div style="flex:1;">
+                <label for="aiInput" style="display:block;font-weight:900;margin-bottom:8px;color:rgba(231,238,252,.88);">Your message</label>
+                <textarea id="aiInput" name="aiInput" rows="3" style="width:100%;padding:12px 12px;border-radius:14px;border:1px solid rgba(231,238,252,.16);background:rgba(0,0,0,.15;color:var(--text);outline:none;" placeholder="Example: How do I secure a small office network?" required minlength="2"></textarea>
+              </div>
+              <button class="btn primary" type="submit" id="aiSend" style="min-width:120px;">Send</button>
+            </form>
+
+            <div class="ai-status" id="aiStatus" style="padding:0 16px 16px;color:rgba(231,238,252,.72);font-weight:800;font-size:12.5px;">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-mini">
+          <span class="brand-mark" aria-hidden="true">RT</span>
+          <span>Robinson Tech</span>
+        </div>
+        <p class="muted">© <span id="year"></span> Robinson Tech. Built with modern web standards.</p>
+      </div>
+      <div class="footer-right">
+        <a class="link" href="index.html">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (() => {
+      const chat = document.getElementById('aiChat');
+      const form = document.getElementById('aiForm');
+      const input = document.getElementById('aiInput');
+      const status = document.getElementById('aiStatus');
+      const clearBtn = document.getElementById('aiClear');
+
+      const esc = (s) => String(s)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','<')
+        .replaceAll('>','>')
+        .replaceAll('"','"')
+        .replaceAll("'",'&#039;');
+
+      const pushMsg = (who, text) => {
+        const div = document.createElement('div');
+        div.className = `ai-msg ${who === 'bot' ? 'ai-bot' : 'ai-user'}`;
+        div.style.alignSelf = who === 'bot' ? 'flex-start' : 'flex-end';
+        div.style.maxWidth = '85%';
+        div.style.borderRadius = '16px';
+        div.style.padding = '12px 14px';
+        div.style.border = who === 'bot' ? '1px solid rgba(110,231,255,.18)' : '1px solid rgba(231,238,252,.14)';
+        div.style.background = who === 'bot' ? 'rgba(110,231,255,.08)' : 'rgba(255,255,255,.04)';
+        div.innerHTML = `<div style="font-weight:900;margin-bottom:6px;">${who === 'bot' ? 'Assistant' : 'You'}</div><div style="white-space:pre-wrap;">${esc(text)}</div>`;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+      };
+
+      const setStatus = (t) => { status.textContent = t || ''; };
+
+      clearBtn?.addEventListener('click', () => {
+        chat.innerHTML = '';
+        setStatus('');
+        pushMsg('bot', 'Hi! Tell me what you need: security advice, network troubleshooting, or software guidance.');
+      });
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = String(input.value || '').trim();
+        if (!msg) return;
+
+        pushMsg('user', msg);
+        input.value = '';
+
+        const sendBtn = document.getElementById('aiSend');
+        sendBtn && (sendBtn.disabled = true);
+        setStatus('Thinking…');
+
+        try {
+          const res = await fetch('api/ai_agent.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg })
+          });
+          const data = await res.json();
+
+          if (!data.ok) {
+            pushMsg('bot', `Sorry—AI request failed. ${data.error || 'Unknown error'}`);
+            setStatus('');
+            return;
+          }
+
+          pushMsg('bot', data.reply || 'No reply.');
+          setStatus('');
+        } catch (err) {
+          pushMsg('bot', 'Sorry—AI request failed (network error).');
+          setStatus('');
+        } finally {
+          sendBtn && (sendBtn.disabled = false);
+        }
+      });
+
+      // Year already initialized by app.js
+    })();
+  </script>
+</body>
+</html>
+
